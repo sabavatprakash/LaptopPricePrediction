@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Laptop Price Prediction</title>
+<link rel="stylesheet"
+href="{{ url_for('static',filename='style.css')}}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Laptop Price Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<label>Company</label>
+<select name="Company">
+{% for company in companies %}
+<option value="{{company}}">{{company}}</option>
+{% endfor %}
+</select>
+
+<label>Type</label>
+<select name="TypeName">
+{% for type in types %}
+<option value="{{type}}">{{type}}</option>
+{% endfor %}
+</select>
+
+<label>Screen Size (Inches)</label>
+<input type="number" step="0.1" name="Inches" required>
+
+<label>Screen Resolution</label>
+<select name="ScreenResolution">
+{% for screen in screens %}
+<option value="{{screen}}">{{screen}}</option>
+{% endfor %}
+</select>
+
+<label>CPU</label>
+<select name="Cpu">
+{% for cpu in cpus %}
+<option value="{{cpu}}">{{cpu}}</option>
+{% endfor %}
+</select>
+
+<label>RAM (GB)</label>
+<select name="Ram">
+<option>2</option>
+<option>4</option>
+<option>8</option>
+<option>16</option>
+<option>32</option>
+<option>64</option>
+</select>
+
+<label>Memory</label>
+<select name="Memory">
+{% for memory in memories %}
+<option value="{{memory}}">{{memory}}</option>
+{% endfor %}
+</select>
+
+<label>GPU</label>
+<select name="Gpu">
+{% for gpu in gpus %}
+<option value="{{gpu}}">{{gpu}}</option>
+{% endfor %}
+</select>
+
+<label>Operating System</label>
+<select name="OpSys">
+{% for os in os_list %}
+<option value="{{os}}">{{os}}</option>
+{% endfor %}
+</select>
+
+<label>Weight (kg)</label>
+<input type="number" step="0.01" name="Weight" required>
+
+<button type="submit">Predict Price</button>
+
+</form>
+
+<h2>{{ prediction_text }}</h2>
+
+</div>
+
+</body>
+</html>
